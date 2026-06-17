@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/
+.cache/
+
+# OS
+Thumbs.db
+.DS_Store
+*.log
+npm-debug.log*
+
+# Editor
+*.sublime-project
+*.sublime-workspace
