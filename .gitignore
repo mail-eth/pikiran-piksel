@@ -27,3 +27,4 @@ npm-debug.log*
 # Editor
 *.sublime-project
 *.sublime-workspace
+.vercel

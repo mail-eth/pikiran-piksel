@@ -1,0 +1,189 @@
+/* Pikiran Piksel — Simple Meditation Circle */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100vh; overflow: hidden; }
+body {
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  font-family: 'Lato', sans-serif;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Starfield ── */
+.stars {
+  position: fixed;
+  width: 1px; height: 1px;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+/* ── Title ── */
+.title {
+  text-align: center;
+  position: absolute;
+  z-index: 10;
+  transition: opacity 1s ease;
+}
+.title h1 {
+  font-family: 'Coming Soon', cursive;
+  font-size: 72px;
+}
+.title p {
+  font-size: 20px;
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+/* ── Meditation Circle ── */
+.circle {
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff, #ddd 40%, #bbb 70%, #999);
+  box-shadow:
+    0 0 40px 20px rgba(255,255,255,0.4),
+    0 0 80px 40px rgba(255,255,255,0.2),
+    0 0 120px 60px rgba(100,160,255,0.25),
+    0 0 180px 80px rgba(120,100,255,0.15);
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 60s linear, box-shadow 60s linear;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  opacity: 0;
+}
+.circle.glow {
+  animation: pulse 4s ease-in-out infinite;
+}
+.circle.shrink {
+  transform: translate(-50%, -50%) scale(0.04);
+  box-shadow:
+    0 0 5px rgba(255,255,255,0.1),
+    0 0 10px rgba(100,160,255,0.08);
+}
+@keyframes pulse {
+  0%, 100% { box-shadow:
+    0 0 40px 20px rgba(255,255,255,0.4),
+    0 0 80px 40px rgba(255,255,255,0.2),
+    0 0 120px 60px rgba(100,160,255,0.25),
+    0 0 180px 80px rgba(120,100,255,0.15);
+  }
+  50% { box-shadow:
+    0 0 60px 30px rgba(255,255,255,0.5),
+    0 0 100px 50px rgba(255,255,255,0.3),
+    0 0 160px 80px rgba(100,160,255,0.35),
+    0 0 220px 100px rgba(120,100,255,0.2);
+  }
+}
+
+.thought {
+  font-family: 'Lato', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: #111;
+  text-align: center;
+  max-width: 70%;
+  padding: 20px;
+  line-height: 1.3;
+}
+
+/* ── Input ── */
+.input-area {
+  position: fixed;
+  bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+  transition: opacity 0.8s;
+}
+.input-area.hidden { opacity: 0; pointer-events: none; }
+input {
+  width: 320px; max-width: 85%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-family: 'Lato', sans-serif;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+input::placeholder { color: #999; font-style: italic; }
+.btn {
+  background: #a7582c;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 32px;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.2s;
+}
+.btn:hover { background: #8c4822; }
+
+/* ── Message ── */
+.msg {
+  position: fixed;
+  top: 30%;
+  font-family: 'Coming Soon', cursive;
+  font-size: 36px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.2s;
+  padding: 0 20px;
+  z-index: 99;
+}
+.msg.show { opacity: 1; }
+
+/* ── Completion ── */
+.done-title {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Coming Soon', cursive;
+  font-size: 42px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1.5s;
+  z-index: 99;
+  line-height: 1.4;
+  color: #cececf;
+}
+.done-title.show { opacity: 1; }
+
+.restart {
+  position: fixed;
+  bottom: 40px;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  padding: 10px 24px;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 1s, background 0.2s;
+  z-index: 99;
+}
+.restart.show { opacity: 1; }
+.restart:hover { background: rgba(255,255,255,0.2); }
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .title h1 { font-size: 44px; }
+  .title p { font-size: 17px; padding: 0 16px; }
+  .circle { width: 240px; height: 240px; }
+  .thought { font-size: 16px; }
+  .msg { font-size: 26px; top: 20%; }
+  .done-title { font-size: 28px; }
+}
