@@ -2,7 +2,7 @@
 
 A serene, animated meditation app—60 seconds to clear your mind. Built with smooth animations, glowing circle, twinkling stars, and procedural ambient music.
 
-**[Live Demo](https://your-username.github.io/pikiran-piksel)**
+**[Live Demo](https://mail-eth.github.io/pikiran-piksel/)**
 
 ## Features
 
